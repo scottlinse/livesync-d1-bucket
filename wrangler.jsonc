@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "livesync-d1-bucket",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-09-01",
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "livesync-bucket",
+      // Replace with the id printed by `wrangler d1 create livesync-bucket`.
+      // Tip: keep it out of git by using ${D1_DATABASE_ID} + a .env file, like warden-worker.
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+    }
+  ]
+  // Secrets (NOT stored here) — set once with `wrangler secret put`:
+  //   S3_ACCESS_KEY_ID      (a value you invent)
+  //   S3_SECRET_ACCESS_KEY  (a value you invent)
+  // Optional plain var: "vars": { "ALLOWED_BUCKETS": "vault" }
+}

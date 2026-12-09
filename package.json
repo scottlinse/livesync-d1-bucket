@@ -1,0 +1,24 @@
+{
+  "name": "livesync-d1-bucket",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "db:init": "wrangler d1 execute livesync-bucket --remote --file=./schema.sql",
+    "test:e2e": "esbuild scripts/run-e2e.ts --bundle --platform=node --format=esm --banner:js=\"import{createRequire as __cr}from'node:module';const require=__cr(import.meta.url);\" --outfile=dist/e2e.mjs && node --experimental-sqlite --no-warnings dist/e2e.mjs"
+  },
+  "dependencies": {
+    "hono": "^4.6.14"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241218.0",
+    "aws4": "^1.13.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.9",
+    "wrangler": "^3.95.0",
+    "esbuild": "^0.24.0"
+  }
+}
